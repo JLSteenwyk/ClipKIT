@@ -23,6 +23,27 @@ _FASTA_VALIDATION = bytes.maketrans(
 )
 
 
+def _skip_fasta_comments(handle):
+    """Skip ';' comment lines and blank lines before the first FASTA record.
+
+    Some tools write metadata as ';' lines at the start of a FASTA file (the
+    original Pearson FASTA comment form), which recent Biopython releases
+    reject in the "fasta" format. Returns a handle positioned at the first
+    other line.
+    """
+    if not handle.seekable():
+        # A pipe cannot seek back to the first record, so read it into memory.
+        data = handle.read()
+        handle = BytesIO(data) if isinstance(data, bytes) else StringIO(data)
+    comment = b";" if isinstance(handle.read(0), bytes) else ";"
+    while True:
+        start = handle.tell()
+        line = handle.readline()
+        if not line or not (line.startswith(comment) or line.isspace()):
+            handle.seek(start)
+            return handle
+
+
 def _iter_fasta_blocks(handle):
     if handle.read(1) != b">":
         raise ValueError("Expected a FASTA header")
@@ -57,25 +78,33 @@ def _read_alignment(path, file_format):
         if file_format == FileFormat.fasta:
             start = path.tell()
             try:
+                _skip_fasta_comments(path)
                 return MultipleSeqAlignment(_iter_plain_fasta_records(path))
             except ValueError:
                 path.seek(start)
         handle = TextIOWrapper(path, encoding="ascii")
         try:
+            if file_format == FileFormat.fasta:
+                _skip_fasta_comments(handle)
             return AlignIO.read(handle, file_format.biopython_name)
         finally:
             handle.detach()
     if isinstance(path, StringIO):
+        if file_format == FileFormat.fasta:
+            _skip_fasta_comments(path)
         return AlignIO.read(path, file_format.biopython_name)
     if file_format == FileFormat.fasta:
         info = stat(path)
         if S_ISREG(info.st_mode) and info.st_size >= _FASTA_BLOCK_MIN_FILE_BYTES:
             try:
                 with open(path, "rb") as handle:
+                    _skip_fasta_comments(handle)
                     return MultipleSeqAlignment(_iter_plain_fasta_records(handle))
             except ValueError:
                 pass
     with open(path) as handle:
+        if file_format == FileFormat.fasta:
+            handle = _skip_fasta_comments(handle)
         return AlignIO.read(handle, file_format.biopython_name)
 
 

@@ -1,6 +1,8 @@
+import os
 import pytest
 import numpy as np
-from io import BytesIO
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO, StringIO
 from pathlib import Path
 
 from Bio import AlignIO, SeqIO
@@ -64,6 +66,80 @@ def test_binary_fasta_fallback_rewinds_to_original_position():
 
     assert [str(record.seq) for record in alignment] == ["ACGT", "ATGT"]
     assert not stream.closed
+
+
+FASTA_COMMENTS = ";~schema: https://w3id.org/fair-bioheaders/fhr/v0.6.0\n;~taxon:\n"
+PLAIN_FASTA = ">one first\nAC-GTA\n>two second\nACTGTA\n"
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        FASTA_COMMENTS,
+        FASTA_COMMENTS.replace("\n", "\r\n"),
+        "\n" + FASTA_COMMENTS + "\n",
+        ";\n",
+    ],
+)
+@pytest.mark.parametrize("block_parser", [False, True])
+@pytest.mark.parametrize("file_format", [None, FileFormat.fasta])
+def test_fasta_skips_leading_comment_lines(
+    tmp_path, monkeypatch, prefix, block_parser, file_format
+):
+    if block_parser:
+        monkeypatch.setattr(files_module, "_FASTA_BLOCK_MIN_FILE_BYTES", 1)
+    plain = tmp_path / "plain.fa"
+    plain.write_text(PLAIN_FASTA)
+    commented = tmp_path / "commented.fa"
+    commented.write_bytes((prefix + PLAIN_FASTA).encode())
+
+    expected, _ = get_alignment_and_format(str(plain), file_format)
+    actual, format_detected = get_alignment_and_format(str(commented), file_format)
+
+    assert format_detected == FileFormat.fasta
+    assert [(r.seq, r.id, r.description) for r in actual] == [
+        (r.seq, r.id, r.description) for r in expected
+    ]
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\r"])
+@pytest.mark.parametrize("stream_type", [BytesIO, StringIO])
+def test_fasta_stream_skips_leading_comment_lines(stream_type, newline):
+    data = (FASTA_COMMENTS + PLAIN_FASTA).replace("\n", newline)
+    if stream_type is BytesIO:
+        stream = BytesIO(data.encode())
+    else:
+        stream = StringIO(data, newline=None)
+
+    alignment, _ = get_alignment_and_format(stream, FileFormat.fasta)
+
+    assert [str(record.seq) for record in alignment] == ["AC-GTA", "ACTGTA"]
+
+
+def test_fasta_pipe_skips_leading_comment_lines(tmp_path):
+    fifo = tmp_path / "commented.fa"
+    os.mkfifo(fifo)
+    with ThreadPoolExecutor(1) as executor:
+        executor.submit(fifo.write_text, FASTA_COMMENTS + PLAIN_FASTA)
+        alignment, _ = get_alignment_and_format(str(fifo), FileFormat.fasta)
+
+    assert [str(record.seq) for record in alignment] == ["AC-GTA", "ACTGTA"]
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        FASTA_COMMENTS,
+        FASTA_COMMENTS + "one\nAC-GTA\n",
+        ">one\nAC-GTA\n;comment\n>two\nACTGTA\n",
+    ],
+)
+def test_fasta_comment_lines_outside_header_are_not_skipped(tmp_path, data):
+    path = tmp_path / "invalid.fa"
+    path.write_text(data)
+
+    with pytest.raises(ValueError):
+        get_alignment_and_format(str(path), FileFormat.fasta)
 
 
 @pytest.mark.parametrize("repeats", [300, 2101])
