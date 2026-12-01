@@ -8,6 +8,8 @@ Major changes to ClipKIT are summarized here.
 
 **Unreleased**
 
+**2.16.3**
+
 - FASTA input can now start with ``;`` comment lines (and blank lines) before
   the first record. Biopython 1.87 and later reject these files in the
   ``fasta`` format.
