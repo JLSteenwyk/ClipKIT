@@ -28,20 +28,16 @@ def _skip_fasta_comments(handle):
 
     Some tools write metadata as ';' lines at the start of a FASTA file (the
     original Pearson FASTA comment form), which recent Biopython releases
-    reject in the "fasta" format. Returns a handle positioned at the first
-    other line.
+    reject in the "fasta" format. The handle must be seekable; it is left at
+    the first other line.
     """
-    if not handle.seekable():
-        # A pipe cannot seek back to the first record, so read it into memory.
-        data = handle.read()
-        handle = BytesIO(data) if isinstance(data, bytes) else StringIO(data)
     comment = b";" if isinstance(handle.read(0), bytes) else ";"
     while True:
         start = handle.tell()
         line = handle.readline()
         if not line or not (line.startswith(comment) or line.isspace()):
             handle.seek(start)
-            return handle
+            return
 
 
 def _iter_fasta_blocks(handle):
@@ -104,7 +100,10 @@ def _read_alignment(path, file_format):
                 pass
     with open(path) as handle:
         if file_format == FileFormat.fasta:
-            handle = _skip_fasta_comments(handle)
+            if not handle.seekable():
+                # A pipe cannot seek back to the first record, so read it into memory.
+                handle = StringIO(handle.read())
+            _skip_fasta_comments(handle)
         return AlignIO.read(handle, file_format.biopython_name)
 
 
