@@ -47,19 +47,19 @@ jobs:
       run: |
         make test.coverage
     - name: Upload unit test coverage to Codecov
-      uses: codecov/codecov-action@v1.0.7
+      uses: codecov/codecov-action@v5
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./unit.coverage.xml
+        files: ./unit.coverage.xml
         flags: unit
         env_vars: PYTHON
         name: codecov-unit
         fail_ci_if_error: false
     - name: Upload integration test coverage to Codecov
-      uses: codecov/codecov-action@v1.0.7
+      uses: codecov/codecov-action@v5
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./integration.coverage.xml
+        files: ./integration.coverage.xml
         flags: integration
         env_vars: PYTHON
         name: codecov-integration
