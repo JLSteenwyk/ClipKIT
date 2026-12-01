@@ -1,11 +1,11 @@
 profile:
-	python3 -m cProfile -s 'time' clipkit-runner.py  tests/integration/samples/EOG092C0CZK_aa_aln.fasta -o output/test > output/large_profile.txt
+	python3 -m cProfile -s 'time' -m clipkit  tests/integration/samples/EOG092C0CZK_aa_aln.fasta -o output/test > output/large_profile.txt
 
 run:
-	python3 -m clipkit-runner tests/integration/samples/12_YIL115C_Anc_2.253_aa_aln.fasta -o output/test --log
+	python3 -m clipkit tests/integration/samples/12_YIL115C_Anc_2.253_aa_aln.fasta -o output/test --log
 
 run.simple:
-	python3 -m clipkit-runner tests/integration/samples/simple.fa -o output/simple --log	
+	python3 -m clipkit tests/integration/samples/simple.fa -o output/simple --log	
 
 install:
 	# install so clipkit command is available in terminal

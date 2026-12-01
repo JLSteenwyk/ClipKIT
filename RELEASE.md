@@ -16,6 +16,7 @@ The workflow will:
 3. Run `twine check` on built artifacts.
 4. Create a GitHub Release and attach `dist/*` artifacts.
 5. For version tags, publish those same validated artifacts to PyPI in a separate job.
+6. After PyPI, open or update the Bioconda recipe PR (see [Bioconda](#bioconda)).
 
 The PyPI job uses the `PYPI_API_TOKEN` Actions secret. To retry a PyPI
 failure, rerun the failed job or dispatch the workflow against the existing

@@ -1,22 +1,12 @@
-# ClipKIT Documentation
+# ClipKIT documentation
 
-This directory contains the Sphinx source for the ClipKIT documentation.
+This directory contains the Sphinx source for the [online documentation](https://jlsteenwyk.com/ClipKIT/). The main page is `index.rst`, the advanced CLI guide is `advanced/index.rst`, and the changelog is `change_log/index.rst`. CLI behavior and option defaults are defined in `clipkit/parser.py`; if the documentation and `clipkit --help` differ, the CLI help is authoritative.
 
-For user-facing documentation, use these canonical sources:
+To build the documentation locally:
 
-- Project README: `../README.md`
-- Main docs index: `index.rst`
-- Advanced CLI docs: `advanced/index.rst`
-- Changelog: `change_log/index.rst`
-
-Quick start:
-
-```bash
-pip install clipkit
-clipkit input.fa
+```shell
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r docs/requirements.txt
+make -C docs html
 ```
-
-Notes:
-
-- CLI behavior and option defaults are defined by `clipkit/parser.py`.
-- If documentation text and CLI help ever differ, treat CLI help as authoritative.

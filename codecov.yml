@@ -5,6 +5,5 @@ coverage:
   range: "70...95"
 ignore:
   - "tests"
-  - "clipkit-runner.py"
   - "setup.py"
   - "clipkit/__main__.py"
