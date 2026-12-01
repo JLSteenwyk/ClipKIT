@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- FASTA input can now start with `;` comment lines (and blank lines) before the first record. Biopython 1.87 and later reject these files in the `fasta` format.
+
 ## 2.16.2
 
 - Fixed explicit and auto-detected input for relaxed and sequential PHYLIP alignments.
