@@ -24,7 +24,7 @@ def process_args(args) -> dict:
 
     if not os.path.isfile(input_file):
         logger.warning("Input file does not exist")
-        sys.exit()
+        sys.exit(1)
 
     if input_file == output_file:
         logger.warning("Input and output files can't have the same name.")
@@ -112,7 +112,7 @@ def process_args(args) -> dict:
             sys.exit()
         if not os.path.isfile(auxiliary_file):
             logger.warning("Auxiliary file does not exist.")
-            sys.exit()
+            sys.exit(1)
 
     return dict(
         input_file=input_file,

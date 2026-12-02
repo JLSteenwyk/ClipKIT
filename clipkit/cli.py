@@ -21,6 +21,9 @@ def main(argv=None):
     from .clipkit import execute
 
     try:
-        execute(**process_args(args))
+        exit_code = execute(**process_args(args))
     except StopCodonValidationError as exc:
         parser.error(str(exc))
+
+    if exit_code:
+        sys.exit(exit_code)

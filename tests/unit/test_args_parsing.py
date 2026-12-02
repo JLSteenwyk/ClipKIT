@@ -39,8 +39,9 @@ def args():
 class TestArgsProcessing(object):
     def test_process_args_input_file_dne(self, args):
         args.input = "some/file/that/doesnt/exist"
-        with pytest.raises(SystemExit):
+        with pytest.raises(SystemExit) as error:
             process_args(args)
+        assert error.value.code == 1
 
     def test_process_args_in_equals_out(self, args):
         args.output = args.input
@@ -275,5 +276,6 @@ class TestArgsProcessing(object):
     def test_cst_mode_requires_existing_auxiliary_file(self, args):
         args.mode = TrimmingMode.cst
         args.auxiliary_file = "does-not-exist.txt"
-        with pytest.raises(SystemExit):
+        with pytest.raises(SystemExit) as error:
             process_args(args)
+        assert error.value.code == 1

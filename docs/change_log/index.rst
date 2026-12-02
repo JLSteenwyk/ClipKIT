@@ -8,6 +8,11 @@ Major changes to ClipKIT are summarized here.
 
 **Unreleased**
 
+- The ``clipkit`` command now exits with status 1 when it cannot read the
+  input ("Format type could not be read.", or a missing input or auxiliary
+  file), including with ``--validate_only`` and ``--dry_run``. It used to
+  exit 0. With ``-l``, no empty ``.log`` file is left behind.
+
 **2.16.3**
 
 - FASTA input can now start with ``;`` comment lines (and blank lines) before
