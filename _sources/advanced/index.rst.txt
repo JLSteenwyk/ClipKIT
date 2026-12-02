@@ -17,6 +17,7 @@ This section describes the various features and options of ClipKIT.
 - `Ends only`_
 - Threads_
 - `Plot trim report`_
+- `Exit status`_
 - `All options`_
 
 |
@@ -553,6 +554,39 @@ Example preview:
    :alt: ClipKIT trim report preview
    :align: center
    :width: 95%
+
+|
+
+.. _`Exit status`:
+
+Exit status
+-----------
+
+The ``clipkit`` command exits with one of three statuses, so scripts and
+workflow managers can detect failures.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 85
+
+   * - Status
+     - Meaning
+   * - ``0``
+     - Success, including ``--dry_run`` and ``--validate_only`` runs on valid input.
+   * - ``1``
+     - The input could not be read ("Format type could not be read."), or the
+       input or auxiliary file does not exist.
+   * - ``2``
+     - Command-line usage error, such as input and output with the same name,
+       ``-m c3`` with ``--codon``, ``--threads`` below 1, ``cst`` mode without
+       ``-a``, or an invalid option.
+
+.. code-block:: shell
+
+	clipkit <input> --validate_only || echo "ClipKIT failed with status $?"
+
+Statuses 1 and 2 were added in version 2.17.0. Earlier versions exit 0 for
+these errors.
 
 |
 

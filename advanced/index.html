@@ -69,6 +69,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#validate-only">Validate only</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#report-json">Report JSON</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#plot-trim-report">Plot trim report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exit-status">Exit status</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#all-options">All options</a></li>
 </ul>
 </li>
@@ -162,6 +163,7 @@
 <li><p><a class="reference internal" href="#ends-only">Ends only</a></p></li>
 <li><p><a class="reference internal" href="#threads">Threads</a></p></li>
 <li><p><a class="reference internal" href="#plot-trim-report">Plot trim report</a></p></li>
+<li><p><a class="reference internal" href="#exit-status">Exit status</a></p></li>
 <li><p><a class="reference internal" href="#all-options">All options</a></p></li>
 </ul>
 <div class="line-block">
@@ -630,8 +632,46 @@ embedded report data and hover diagnostics</p></li>
 <div class="line"><br /></div>
 </div>
 </section>
+<section id="exit-status">
+<span id="id18"></span><h2>Exit status<a class="headerlink" href="#exit-status" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">clipkit</span></code> command exits with one of three statuses, so scripts and
+workflow managers can detect failures.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Success, including <code class="docutils literal notranslate"><span class="pre">--dry_run</span></code> and <code class="docutils literal notranslate"><span class="pre">--validate_only</span></code> runs on valid input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>The input could not be read (“Format type could not be read.”), or the
+input or auxiliary file does not exist.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>Command-line usage error, such as input and output with the same name,
+<code class="docutils literal notranslate"><span class="pre">-m</span> <span class="pre">c3</span></code> with <code class="docutils literal notranslate"><span class="pre">--codon</span></code>, <code class="docutils literal notranslate"><span class="pre">--threads</span></code> below 1, <code class="docutils literal notranslate"><span class="pre">cst</span></code> mode without
+<code class="docutils literal notranslate"><span class="pre">-a</span></code>, or an invalid option.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>clipkit<span class="w"> </span>&lt;input&gt;<span class="w"> </span>--validate_only<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ClipKIT failed with status </span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Statuses 1 and 2 were added in version 2.17.0. Earlier versions exit 0 for
+these errors.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
 <section id="all-options">
-<span id="id18"></span><h2>All options<a class="headerlink" href="#all-options" title="Link to this heading"></a></h2>
+<span id="id19"></span><h2>All options<a class="headerlink" href="#all-options" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 28.0%" />
