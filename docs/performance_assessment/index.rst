@@ -9,8 +9,6 @@ Performance Assessment
 Benchmarking
 ------------
 
-^^^^^
-
 In brief, performance assessment and comparison of multiple trimming alignment software
 revealed that ClipKIT is a top-performing software.
 
@@ -41,8 +39,6 @@ alignment trimming software for accurate phylogenomic inference*. Steenwyk et al
 
 smart-gap
 ---------
-
-^^^^^
 
 Starting with version 1.1.0, a dynamic gappyness threshold determination approach (referred to 
 as smart-gap) has been introduced into ClipKIT and is now the default trimming approach. The 
