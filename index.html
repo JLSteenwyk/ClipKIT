@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Start &mdash; clipkit  documentation</title>
+  <title>Trim multiple sequence alignments &mdash; ClipKIT  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5c0cef15" />
 
   
     <link rel="shortcut icon" href="_static/flavicon.png"/>
@@ -21,7 +21,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="Installation and first trim" href="getting_started/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,13 +44,21 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started/index.html">Installation and first trim</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use ClipKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Trimming modes and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance_assessment/index.html">Performance assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Advanced Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="performance_assessment/index.html">Performance Assessment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -58,8 +66,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">clipkit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="#">ClipKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -67,7 +114,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Quick Start</li>
+      <li class="breadcrumb-item active">Trim multiple sequence alignments</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -76,144 +123,62 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <a class="reference external image-reference" href="https://jlsteenwyk.com/ClipKIT"><img alt="_images/ClipKIT_logo_top_only_v1.jpg" class="align-center" src="_images/ClipKIT_logo_top_only_v1.jpg" style="width: 55%;" />
-</a>
-<hr class="docutils" />
-<p>ClipKIT is a fast and flexible alignment trimming tool that keeps phylogenetically informative sites and removes those with poor phylogenetic signal.</p>
-<p>If you found clipkit useful, please cite <em>ClipKIT: a multiple sequence alignment trimming software for accurate phylogenomic inference</em>. Steenwyk et al. 2020, PLoS Biology. doi: <a class="reference external" href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3001007">10.1371/journal.pbio.3001007</a>.</p>
+  <section class="docs-home" id="trim-multiple-sequence-alignments">
+<span id="clipkit"></span><h1>Trim multiple sequence alignments<a class="headerlink" href="#trim-multiple-sequence-alignments" title="Link to this heading"></a></h1>
+<div class="docs-intro docutils container">
+<p>ClipKIT trims alignments for phylogenetic inference using gap content,
+site informativeness, and other alignment properties.</p>
+<div class="docs-home-actions docutils container">
+<p><a class="reference external" href="https://clipkit.genomelybio.com/">Run in your browser</a></p>
+</div>
+</div>
 <section id="quick-start">
-<h1>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h1>
-<p>These two lines represent the simplest method to rapidly install and run ClipKIT.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># install</span>
-pip<span class="w"> </span>install<span class="w"> </span>clipkit
-<span class="c1"># run</span>
-clipkit<span class="w"> </span>input.fa
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>Install ClipKIT with Python 3.12–3.15. Download the <a class="reference download internal" download="" href="_downloads/67f0552f972934351f4b59793f72d783/example.fa"><code class="xref download docutils literal notranslate"><span class="pre">example</span> <span class="pre">alignment</span></code></a>
+and run the commands from the directory containing that file.</p>
+<div class="docs-first-command docutils container">
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>clipkit
+clipkit<span class="w"> </span>example.fa<span class="w"> </span>-m<span class="w"> </span>gappy<span class="w"> </span>-g<span class="w"> </span><span class="m">0</span>.5
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>ClipKIT can read and write Evolutionary Compression (<code class="docutils literal notranslate"><span class="pre">.ecomp</span></code>)
-archives. Provide the archive directly (for example,
-<code class="docutils literal notranslate"><span class="pre">clipkit</span> <span class="pre">alignment.ecomp</span></code>) to trim it. Unless <code class="docutils literal notranslate"><span class="pre">-of</span></code> is supplied, the
-trimmed alignment is written back as an <code class="docutils literal notranslate"><span class="pre">.ecomp</span></code> archive that contains a
-gzip fallback payload for broad compatibility. Install the optional
-<code class="docutils literal notranslate"><span class="pre">zstandard</span></code> package if you need to decode payloads compressed with zstd.</p>
 </div>
-<p>Below are more detailed instructions, including alternative installation methods.</p>
-<p><strong>1) Installation</strong></p>
-<p>ClipKIT supports Python 3.12 through 3.15.</p>
-<p>To help ensure ClipKIT can be installed using your favorite workflow, we have made ClipKIT available from pip, source, and the anaconda cloud.</p>
-<p><strong>Install from pip</strong></p>
-<p>To install from pip, use the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># create virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="c1"># activate virtual environment</span>
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-<span class="c1"># install clipkit</span>
-pip<span class="w"> </span>install<span class="w"> </span>clipkit
-</pre></div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">example.fa.clipkit</span></code> with 10 of the original 12 sites.
+If you omit the mode and threshold, ClipKIT uses <code class="docutils literal notranslate"><span class="pre">smart-gap</span></code>.
+See <a class="reference internal" href="getting_started/index.html"><span class="doc">the installation guide</span></a> for virtual environments,
+Bioconda, and source installs.</p>
+</section>
+<section id="explore-the-docs">
+<h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>
+<div class="docs-paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="advanced/index.html"><span class="doc">Choose a trimming mode</span></a></dt><dd><p>Compare modes and look up options for inputs, output, and reports.</p>
+</dd>
+<dt><a class="reference internal" href="performance_assessment/index.html"><span class="doc">Evaluate trimming performance</span></a></dt><dd><p>Review the published benchmarks and see how smart-gap works.</p>
+</dd>
+<dt><a class="reference internal" href="frequently_asked_questions/index.html"><span class="doc">Find answers to common questions</span></a></dt><dd><p>Find guidance on sequence types, gap characters, and installation.</p>
+</dd>
+</dl>
 </div>
-<p><strong>Note: the virtual environment must be activated to use clipkit.</strong></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Install from source</strong></p>
-<p>Similarly, to install from source, we strongly recommend using a virtual environment. To do so, use the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># download</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/ClipKIT.git
-<span class="nb">cd</span><span class="w"> </span>ClipKIT/
-<span class="c1"># create virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="c1"># activate virtual environment</span>
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-<span class="c1"># install</span>
-make<span class="w"> </span>install
-</pre></div>
-</div>
-<p>To deactivate your virtual environment, use the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># deactivate virtual environment</span>
-deactivate
-</pre></div>
-</div>
-<p><strong>Note: the virtual environment must be activated to use clipkit.</strong></p>
-<p>If you run into permission errors when executing <em>make install</em>, create a
-virtual environment for your installation:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/JLSteenwyk/ClipKIT.git
-<span class="nb">cd</span><span class="w"> </span>ClipKIT/
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-make<span class="w"> </span>install
-</pre></div>
-</div>
-<p>Note: the virtual environment must be activated to use clipkit.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Install from anaconda</strong></p>
-<p>To install via anaconda, execute the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>bioconda::clipkit
-</pre></div>
-</div>
-<p>Visit here for more information: <a class="reference external" href="https://anaconda.org/bioconda/clipkit">https://anaconda.org/bioconda/clipkit</a></p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>2) Usage</strong></p>
-<p>To use ClipKIT in its simplest form, execute the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>clipkit<span class="w"> </span>&lt;input&gt;
-</pre></div>
-</div>
-<p>Output file with the suffix “.clipkit”</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<hr class="docutils" />
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<p>If you use ClipKIT, cite Steenwyk et al. (2020), <em>ClipKIT: a multiple sequence
+alignment trimming software for accurate phylogenomic inference</em>, PLOS Biology,
+<a class="reference external" href="https://doi.org/10.1371/journal.pbio.3001007">doi:10.1371/journal.pbio.3001007</a>.</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#the-developers">The Developers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="about/index.html#more-team-members">More Team Members</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Advanced Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#modes">Modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#id2">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#log">Log</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#complementary">Complementary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#codon">Codon</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#stop-codon-masking">Stop codon masking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#custom-site-trimming-cst-mode">Custom site trimming (cst mode)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#gaps">Gaps</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#gap-characters">Gap Characters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#sequence-type">Sequence Type</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#ambiguity-handling">Ambiguity handling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#ends-only">Ends only</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#threads">Threads</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#dry-run">Dry run</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#validate-only">Validate only</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#report-json">Report JSON</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#plot-trim-report">Plot trim report</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#all-options">All options</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="performance_assessment/index.html">Performance Assessment</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="performance_assessment/index.html#benchmarking">Benchmarking</a></li>
-<li class="toctree-l2"><a class="reference internal" href="performance_assessment/index.html#smart-gap">smart-gap</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
-</ul>
 </div>
-<hr class="docutils" />
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="about/index.html" class="btn btn-neutral float-right" title="About" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="getting_started/index.html" class="btn btn-neutral float-right" title="Installation and first trim" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

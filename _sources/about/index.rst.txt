@@ -1,8 +1,6 @@
 About
 =====
 
-^^^^^
-
 **Clip**\ing and **K**\eeping **I**\nformation **T**\rimmer (**ClipKIT**) was developed as
 part of `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_'s graduate thesis work. 
 
@@ -27,8 +25,6 @@ from metazoans, flowering plants, filamentous fungi, and budding yeasts (:ref:`s
 
 The Developers
 --------------
-
-^^^^^
 
 ClipKIT is developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_
 and `Thomas J. Buida III <www.tjbiii.com>`_.
@@ -94,8 +90,6 @@ color extracted from a flexible source to the Hue light color. Find out more inf
 
 More Team Members
 -----------------
-
-^^^^^
 
 ClipKIT has been made possible by other key personnel including `Antonis Rokas
 <https://as.vanderbilt.edu/rokaslab/>`_, Yuanning Li, and `Xing-Xing

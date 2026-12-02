@@ -6,10 +6,10 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About &mdash; clipkit  documentation</title>
+  <title>About &mdash; ClipKIT  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=5c0cef15" />
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Advanced Usage" href="../advanced/index.html" />
-    <link rel="prev" title="Quick Start" href="../index.html" /> 
+    <link rel="next" title="Change log" href="../change_log/index.html" />
+    <link rel="prev" title="FAQ" href="../frequently_asked_questions/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,17 +45,25 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Installation and first trim</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use ClipKIT</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Trimming modes and options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance_assessment/index.html">Performance assessment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">Frequently asked questions</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">About</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#the-developers">The Developers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#more-team-members">More Team Members</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Advanced Usage</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../performance_assessment/index.html">Performance Assessment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -63,8 +71,47 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">clipkit</a>
+<button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+        aria-label="Toggle documentation navigation" aria-expanded="false"
+        aria-controls="docs-sidebar">
+  <span class="fa fa-bars" aria-hidden="true"></span>
+</button>
+<a href="../index.html">ClipKIT</a>
+<script>
+  (() => {
+    const sidebar = document.querySelector('.wy-nav-side');
+    const toggle = document.querySelector('.docs-menu-toggle');
+    const mobile = window.matchMedia('(max-width: 768px)');
+    sidebar.id = 'docs-sidebar';
+
+    const syncSidebar = () => {
+      const open = sidebar.classList.contains('shift');
+      toggle.setAttribute('aria-expanded', open);
+      sidebar.inert = mobile.matches && !open;
+    };
+
+    new MutationObserver(syncSidebar)
+      .observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+    mobile.addEventListener('change', syncSidebar);
+    syncSidebar();
+
+    toggle.addEventListener('click', event => {
+      if (event.detail === 0 && !sidebar.classList.contains('shift')) {
+        requestAnimationFrame(() => {
+          sidebar.querySelector('input[name="q"]').focus();
+        });
+      }
+    });
+
+    sidebar.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobile.matches) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -83,7 +130,6 @@
              
   <section id="about">
 <h1>About<a class="headerlink" href="#about" title="Link to this heading"></a></h1>
-<hr class="docutils" />
 <p><strong>Clip</strong>ing and <strong>K</strong>eeping <strong>I</strong>nformation <strong>T</strong>rimmer (<strong>ClipKIT</strong>) was developed as
 part of <a class="reference external" href="https://jlsteenwyk.github.io/">Jacob L. Steenwyk</a>’s graduate thesis work.</p>
 <p>Since the early 1990’s, multiple sequence alignments have been filtered or “trimmed”
@@ -102,7 +148,6 @@ from metazoans, flowering plants, filamentous fungi, and budding yeasts (<a clas
 </div>
 <section id="the-developers">
 <h2>The Developers<a class="headerlink" href="#the-developers" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>ClipKIT is developed and maintained by <a class="reference external" href="https://jlsteenwyk.github.io/">Jacob L. Steenwyk</a>
 and <a class="reference external" href="www.tjbiii.com">Thomas J. Buida III</a>.</p>
 <div class="line-block">
@@ -135,7 +180,6 @@ color extracted from a flexible source to the Hue light color. Find out more inf
 </section>
 <section id="more-team-members">
 <h2>More Team Members<a class="headerlink" href="#more-team-members" title="Link to this heading"></a></h2>
-<hr class="docutils" />
 <p>ClipKIT has been made possible by other key personnel including <a class="reference external" href="https://as.vanderbilt.edu/rokaslab/">Antonis Rokas</a>, Yuanning Li, and <a class="reference external" href="https://xingxingshen.github.io/">Xing-Xing
 Shen</a>.</p>
 <div class="line-block">
@@ -173,8 +217,8 @@ and 3) exploring insect species and ecological diversity. Find out more informat
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Quick Start" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../advanced/index.html" class="btn btn-neutral float-right" title="Advanced Usage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../frequently_asked_questions/index.html" class="btn btn-neutral float-left" title="FAQ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../change_log/index.html" class="btn btn-neutral float-right" title="Change log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
