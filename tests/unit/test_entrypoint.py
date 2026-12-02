@@ -84,6 +84,39 @@ class TestEntrypoint(object):
         assert result.returncode == 1
         assert "Auxiliary file does not exist." in result.stdout
 
+    @pytest.mark.parametrize(
+        "extra_args,message",
+        [
+            (["--mode", "c3", "--codon"], "C3 and codon-based trimming are incompatible."),
+            (["--threads", "0"], "Threads must be an integer greater than or equal to 1."),
+            (["--mode", "cst"], "CST mode requires an auxiliary file"),
+        ],
+    )
+    def test_usage_errors_exit_with_status_2(self, tmp_path, extra_args, message):
+        output_file = tmp_path / "out.fa"
+        result = _run_clipkit(
+            "tests/integration/samples/simple.fa",
+            "--output",
+            str(output_file),
+            *extra_args,
+            capture_output=True,
+            text=True,
+        )
+
+        assert result.returncode == 2
+        assert message in result.stdout
+        assert not output_file.exists()
+
+    def test_same_input_and_output_exits_with_status_2(self, tmp_path):
+        input_file = tmp_path / "simple.fa"
+        input_file.write_text(Path("tests/integration/samples/simple.fa").read_text())
+        result = _run_clipkit(
+            str(input_file), "--output", str(input_file), capture_output=True, text=True
+        )
+
+        assert result.returncode == 2
+        assert "Input and output files can't have the same name." in result.stdout
+
     def test_run_no_args(self):
         result = _run_clipkit()
         assert result.returncode == 0
