@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.17.0
+
 - The `clipkit` command now exits with status 1 when it cannot read the input ("Format type could not be read.", or a missing input or auxiliary file), including with `--validate_only` and `--dry_run`. It used to exit 0. With `-l`, no empty `.log` file is left behind.
 - Command-line usage errors now exit with status 2, matching argparse: input and output with the same name, `-m c3` with `--codon`, `--threads` below 1, and `cst` mode without `-a`. They used to exit 0.
 
