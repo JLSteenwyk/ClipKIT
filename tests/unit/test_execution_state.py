@@ -15,7 +15,7 @@ def test_execute_invalid_input_format_does_not_crash(tmp_path):
     input_file.write_text("hello world\n")
     output_file = tmp_path / "out.fa"
 
-    execute(
+    exit_code = execute(
         input_file=str(input_file),
         input_file_format=None,
         output_file=str(output_file),
@@ -31,6 +31,7 @@ def test_execute_invalid_input_format_does_not_crash(tmp_path):
         quiet=True,
     )
 
+    assert exit_code == 1
     assert not output_file.exists()
 
 
@@ -39,7 +40,7 @@ def test_validate_only_invalid_input_format_does_not_write_output(tmp_path):
     input_file.write_text("hello world\n")
     output_file = tmp_path / "out.fa"
 
-    execute(
+    exit_code = execute(
         input_file=str(input_file),
         input_file_format=None,
         output_file=str(output_file),
@@ -56,7 +57,60 @@ def test_validate_only_invalid_input_format_does_not_write_output(tmp_path):
         validate_only=True,
     )
 
+    assert exit_code == 1
     assert not output_file.exists()
+
+
+def test_execute_invalid_input_format_with_log_leaves_no_log_file(tmp_path):
+    input_file = tmp_path / "not_alignment.txt"
+    input_file.write_text("hello world\n")
+    output_file = tmp_path / "out.fa"
+    initial_handlers = len(log_file_logger.handlers)
+
+    exit_code = execute(
+        input_file=str(input_file),
+        input_file_format=None,
+        output_file=str(output_file),
+        output_file_format=FileFormat.fasta,
+        sequence_type=None,
+        gaps=0.9,
+        gap_characters=None,
+        complement=False,
+        codon=False,
+        ends_only=False,
+        mode=TrimmingMode.gappy,
+        use_log=True,
+        quiet=True,
+    )
+
+    assert exit_code == 1
+    assert not output_file.exists()
+    assert not (tmp_path / "out.fa.log").exists()
+    assert len(log_file_logger.handlers) == initial_handlers
+
+
+def test_execute_valid_input_returns_none(tmp_path):
+    output_file = tmp_path / "simple.out.fa"
+
+    exit_code = execute(
+        input_file="tests/integration/samples/simple.fa",
+        input_file_format=None,
+        output_file=str(output_file),
+        output_file_format=FileFormat.fasta,
+        sequence_type=None,
+        gaps=0.9,
+        gap_characters=None,
+        complement=False,
+        codon=False,
+        ends_only=False,
+        mode=TrimmingMode.gappy,
+        use_log=True,
+        quiet=True,
+    )
+
+    assert exit_code is None
+    assert output_file.exists()
+    assert (tmp_path / "simple.out.fa.log").exists()
 
 
 def test_execute_restores_logger_disabled_flag(tmp_path):

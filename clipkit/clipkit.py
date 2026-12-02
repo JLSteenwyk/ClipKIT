@@ -2,6 +2,7 @@
 
 import logging
 import json
+import os
 import sys
 import time
 from typing import Union
@@ -271,8 +272,9 @@ def execute(
     remove_stop_codons: Union[StopCodonMode, str, None] = None,
     ambiguity_handling: Union[AmbiguityHandling, str] = AmbiguityHandling.missing,
     **kwargs,
-) -> None:
+) -> Union[int, None]:
     fh = None
+    input_unreadable = False
     original_logger_disabled = logger.disabled
     original_log_level = log_file_logger.level
     original_log_propagate = log_file_logger.propagate
@@ -300,7 +302,7 @@ def execute(
                 logger.error(
                     f"""Format type could not be read.\nPlease check acceptable input file formats: {", ".join([file_format.value for file_format in FileFormat])}"""
                 )
-                return
+                return 1
 
             validated_sequence_type = sequence_type or get_seq_type(alignment)
             alignment_length = alignment.get_alignment_length()
@@ -376,7 +378,8 @@ def execute(
             logger.error(
                 f"""Format type could not be read.\nPlease check acceptable input file formats: {", ".join([file_format.value for file_format in FileFormat])}"""
             )
-            return
+            input_unreadable = True
+            return 1
 
         if logger.isEnabledFor(logging.INFO):
             write_user_args(
@@ -475,6 +478,9 @@ def execute(
             if fh is not None:
                 log_file_logger.removeHandler(fh)
                 fh.close()
+                # Nothing was logged, so don't leave an empty log file behind.
+                if input_unreadable:
+                    os.remove(fh.baseFilename)
         finally:
             logger.disabled = original_logger_disabled
             log_file_logger.setLevel(original_log_level)

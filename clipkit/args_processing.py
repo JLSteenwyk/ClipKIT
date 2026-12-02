@@ -24,11 +24,11 @@ def process_args(args) -> dict:
 
     if not os.path.isfile(input_file):
         logger.warning("Input file does not exist")
-        sys.exit()
+        sys.exit(1)
 
     if input_file == output_file:
         logger.warning("Input and output files can't have the same name.")
-        sys.exit()
+        sys.exit(2)
 
     # assign optional arguments
     complement = args.complementary or False
@@ -87,7 +87,7 @@ def process_args(args) -> dict:
         logger.warning(
             "C3 and codon-based trimming are incompatible.\nCodon-based trimming removes whole codons while C3 removes every third codon position."
         )
-        sys.exit()
+        sys.exit(2)
 
     ends_only = args.ends_only or False
     dry_run = getattr(args, "dry_run", False) or False
@@ -102,17 +102,17 @@ def process_args(args) -> dict:
     threads = args.threads if hasattr(args, "threads") else 1
     if threads < 1:
         logger.warning("Threads must be an integer greater than or equal to 1.")
-        sys.exit()
+        sys.exit(2)
 
     if mode == TrimmingMode.cst:
         if not auxiliary_file:
             logger.warning(
                 "CST mode requires an auxiliary file via -a/--auxiliary_file."
             )
-            sys.exit()
+            sys.exit(2)
         if not os.path.isfile(auxiliary_file):
             logger.warning("Auxiliary file does not exist.")
-            sys.exit()
+            sys.exit(1)
 
     return dict(
         input_file=input_file,
