@@ -53,7 +53,7 @@ ClipKIT can be run with fifteen different modes, which are specified with the -m
 
 	# smart-gap-based trimming
 	clipkit <input>
-	clipkit -m smart-gap
+	clipkit <input> -m smart-gap
 
 	# gappy-based trimming
 	clipkit <input> -m gappy

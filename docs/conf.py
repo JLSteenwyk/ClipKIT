@@ -22,7 +22,7 @@ sys.path.append(os.path.abspath("./_ext"))
 
 # -- Project information -----------------------------------------------------
 
-project = "clipkit"
+project = "ClipKIT"
 copyright = "2020 Jacob L. Steenwyk"
 author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 
@@ -85,7 +85,6 @@ html_theme = "sphinx_rtd_theme"
 # documentation.
 #
 html_theme_options = {
-    "body_max_width": "900px",
     "logo_only": True,
     "analytics_id": "UA-104875636-1",
 }

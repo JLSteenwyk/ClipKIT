@@ -32,7 +32,8 @@ singleton site, including its constant and parsimony-informative positions. See
 
 **Is there a website application of ClipKIT?**
 
-Currently, ClipKIT is only a command line tool.
+Yes. Use the `hosted ClipKIT interface <https://clipkit.genomelybio.com/>`_
+to trim an alignment from your browser.
 
 |
 
@@ -67,9 +68,9 @@ complete mappings and mode-specific details.
 
 |
 
-**I am having trouble install ClipKIT, what should I do?**
+**How do I troubleshoot installation?**
 
-Please install ClipKIT using a virtual environment as directed in the installation instructions.
+Follow the virtual environment steps in :doc:`the installation guide </getting_started/index>`.
 If you are still running into issues after installing in a virtual environment, please contact the
 main software developer via email_ or twitter_.
 
