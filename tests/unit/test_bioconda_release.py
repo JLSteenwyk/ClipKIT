@@ -315,7 +315,9 @@ def test_publisher_pushes_once_and_reuses_branch_without_force(monkeypatch, tmp_
             if args[1:3] == ("pr", "create"):
                 pulls.append({"number": 1, "url": "https://example.com/pr/1"})
                 return pulls[0]["url"]
-            if args[1:3] == ("pr", "edit"):
+            if args[1:3] == ("api", "--method") and args[3] == "PATCH":
+                assert args[4] == f"repos/{publish.UPSTREAM}/pulls/1"
+                assert args[5] == "-f" and args[6].startswith("body=Synchronize")
                 return ""
             raise AssertionError(args)
         args = tuple(str(arg).replace(f"https://github.com/{publish.UPSTREAM}.git", str(upstream))
@@ -335,7 +337,8 @@ def test_publisher_pushes_once_and_reuses_branch_without_force(monkeypatch, tmp_
     assert len(pulls) == 1
     assert sum(args[:2] == ("git", "commit") for args in calls) == 1
     assert not any("--force" in args or "--force-with-lease" in args for args in calls)
-    assert any(args[:3] == ("gh", "pr", "edit") for args in calls)
+    assert any(args[:4] == ("gh", "api", "--method", "PATCH") for args in calls)
+    assert not any(args[:3] == ("gh", "pr", "edit") for args in calls)
     # A changed upstream recipe invalidates the previously built artifact.
     (recipe / "meta.yaml").write_text(RECIPE + "# upstream changed\n")
     git("add", ".")
