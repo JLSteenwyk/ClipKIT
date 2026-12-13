@@ -150,6 +150,8 @@ submitting_to_conda.txt
 # AI
 CLAUDE.md
 AGENTS.md
+# Publish the project guide at the repository root.
+!/AGENTS.md
 claude_resume.sh
 
 # ecomp environment

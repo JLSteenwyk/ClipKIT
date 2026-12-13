@@ -1,6 +1,10 @@
+# ClipKIT — Multiple sequence alignment trimming for phylogenetics
+
+ClipKIT is a command-line tool for trimming multiple sequence alignments (MSAs) of DNA and protein sequences for phylogenetic inference.
+
 <p align="center">
   <a href="https://github.com/jlsteenwyk/clipkit">
-    <img src="https://raw.githubusercontent.com/JLSteenwyk/ClipKIT/main/docs/_static/img/logo.jpg" alt="Logo" width="400">
+    <img src="https://raw.githubusercontent.com/JLSteenwyk/ClipKIT/main/docs/_static/img/logo.jpg" alt="ClipKIT logo" width="400">
   </a>
   <p align="center">
     <a href="https://jlsteenwyk.com/ClipKIT/">Docs</a>
@@ -48,25 +52,21 @@
     </p>
 </p>
 
+[Installation](https://jlsteenwyk.com/ClipKIT/getting_started/) · [Trimming modes](https://jlsteenwyk.com/ClipKIT/advanced/) · [Benchmarks](https://jlsteenwyk.com/ClipKIT/performance_assessment/) · [FAQ](https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/) · [Run ClipKIT in a browser](https://clipkit.genomelybio.com/)
 
-<center><h2>Run <a href="https://clipkit.genomelybio.com/">ClipKIT in the browser</a> and leave the computing up to <a href="https://www.genomelybio.com/">us</a>!</h2></center>
-<br />
+## Resources for agents
 
-ClipKIT is a fast and flexible alignment trimming tool that keeps phylogenetically informative sites and removes others.<br /><br />
-If you found ClipKIT useful, please cite *ClipKIT: a multiple sequence alignment trimming software for accurate phylogenomic inference*. Steenwyk et al. 2020, PLOS Biology. doi: [10.1371/journal.pbio.3001007](https://jlsteenwyk.com/publication_pdfs/2020_Steenwyk_etal_PLOS_Biology.pdf).
+[Agent guide](https://github.com/JLSteenwyk/ClipKIT/blob/main/AGENTS.md) · [Documentation index](https://github.com/JLSteenwyk/ClipKIT/blob/main/docs/llms.txt) · [Python API](https://github.com/JLSteenwyk/ClipKIT/blob/main/API_USAGE.md)
 
-<br /><br />
+## How to cite ClipKIT
 
----
+Steenwyk et al. (2020). [ClipKIT: A multiple sequence alignment trimming software for accurate phylogenomic inference](https://doi.org/10.1371/journal.pbio.3001007). *PLOS Biology*.
 
-<br />
-
-This documentation covers downloading and installing ClipKIT. Details about each function as well as tutorials for using ClipKIT are available in the [online documentation](https://jlsteenwyk.com/ClipKIT/).
 Release automation details are documented in [RELEASE.md](RELEASE.md).
 
 <br />
 
-**Quick Start**
+## Quick Start
 
 ```shell
 # install
