@@ -11,18 +11,42 @@
 {% block extrahead %}
 {{ super() }}
 <link rel="sitemap" type="application/xml" href="{{ pathto('sitemap.xml', 1) }}">
-{% if pagename == master_doc %}
-<meta name="description" content="{{ summary|e }}">
-<meta property="og:title" content="{{ home_title|e }}">
-<meta property="og:description" content="{{ summary|e }}">
-<meta property="og:type" content="website">
+{% if pagename in ["search", "genindex"] %}
+<meta name="robots" content="noindex,follow">
+{% else %}
+{% set home = pagename == master_doc %}
+{% set label = title|striptags %}
+{% set heading = home_title if home else label ~ " — " ~ project %}
+{% set description = summary if home else page_summaries.get(pagename) %}
+{% if description %}
+<meta name="description" content="{{ description|e }}">
+<meta property="og:description" content="{{ description|e }}">
+{% endif %}
+<meta property="og:title" content="{{ heading|e }}">
+<meta property="og:site_name" content="{{ project|e }}">
+<meta property="og:type" content="{{ 'website' if home else 'article' }}">
 <meta property="og:url" content="{{ pageurl|e }}">
 <meta property="og:image" content="{{ site_url|e }}_static/img/logo.jpg">
+<meta property="og:image:alt" content="{{ project|e }} logo">
+<meta name="twitter:card" content="summary">
+<link rel="help" type="text/plain" href="{{ pathto('llms.txt', 1) }}" title="Documentation index">
+{% if home %}
 <link rel="describedby" type="application/ld+json" href="software.jsonld">
-<link rel="help" type="text/plain" href="llms.txt" title="Documentation index">
 <script type="application/ld+json">{{ software | tojson }}</script>
-{% elif pagename in page_summaries %}
-<meta name="description" content="{{ page_summaries[pagename]|e }}">
+{% elif description %}
+<script type="application/ld+json">
+{{ {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": label,
+    "description": description,
+    "url": pageurl,
+    "inLanguage": "en",
+    "isPartOf": {"@type": "WebSite", "name": docstitle, "url": site_url},
+    "about": {"@id": software["@id"], "name": project, "@type": software["@type"]}
+} | tojson }}
+</script>
+{% endif %}
 {% endif %}
 {% endblock %}
 

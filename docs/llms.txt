@@ -7,6 +7,8 @@
 - [Official documentation](https://jlsteenwyk.com/ClipKIT/)
 - [Source code and releases](https://github.com/JLSteenwyk/ClipKIT)
 - [Steenwyk et al. (2020), PLOS Biology](https://doi.org/10.1371/journal.pbio.3001007)
+- [Citation metadata for ClipKIT](https://jlsteenwyk.com/ClipKIT/CITATION.cff)
+- [Alignment trimming or alignment analysis?](https://jlsteenwyk.com/ClipKIT/other_software/)
 
 ## Documentation
 

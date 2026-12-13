@@ -81,6 +81,8 @@ html_baseurl = "https://jlsteenwyk.com/ClipKIT/"
 html_title = project + " documentation"
 html_context = {
     "page_summaries": {
+        "other_software/index": "Compare ClipKIT with PhyKIT and BioKIT. Learn which project covers alignment trimming, which covers alignment statistics, and which paper to cite.",
+        "about/index": "Project history, developers, and research background for ClipKIT.",
         "advanced/index": "Compare ClipKIT alignment trimming modes and review the command-line reference for alignment formats, output files, and reports.",
         "performance_assessment/index": "Explore the published benchmarks for ClipKIT and the evidence behind its approach to multiple sequence alignment trimming.",
         "getting_started/index": "ClipKIT installation guide with supported Python versions, package sources, and a worked example.",
@@ -97,6 +99,7 @@ html_extra_path = ["llms.txt"]
 html_context["software"] = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
+    "@id": html_baseurl + "#software",
     "name": project,
     "version": release,
     "description": html_context["summary"],
@@ -234,6 +237,9 @@ epub_exclude_files = ["search.html"]
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
+    # Publish the same citation record used by GitHub.
+    citation = Path(app.srcdir).parent / "CITATION.cff"
+    (Path(app.outdir) / "CITATION.cff").write_bytes(citation.read_bytes())
     (Path(app.outdir) / "software.jsonld").write_text(
         json.dumps(html_context["software"], indent=2) + "\n", encoding="utf-8"
     )
