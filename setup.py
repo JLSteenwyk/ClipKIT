@@ -34,7 +34,13 @@ REQUIRES = [
 
 setup(
     name="clipkit",
-    description="Alignment trimming software for phylogenetics.",
+    description="ClipKIT is a command-line tool for trimming multiple sequence alignments (MSAs) of DNA and protein sequences for phylogenetic inference.",
+    keywords=["phylogenetics", "phylogenomics", "multiple sequence alignment", "alignment trimming"],
+    project_urls={
+        "Documentation": "https://jlsteenwyk.com/ClipKIT/",
+        "Issues": "https://github.com/JLSteenwyk/ClipKIT/issues",
+        "Publication": "https://doi.org/10.1371/journal.pbio.3001007",
+    },
     long_description=long_description,
     long_description_content_type="text/markdown",
     author="Jacob L. Steenwyk",

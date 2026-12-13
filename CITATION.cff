@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use ClipKIT, please cite the paper below."
+title: ClipKIT
+type: software
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+  - family-names: Buida
+    given-names: Thomas J.
+    name-suffix: III
+repository-code: "https://github.com/JLSteenwyk/ClipKIT"
+url: "https://jlsteenwyk.com/ClipKIT/"
+license: MIT
+abstract: "ClipKIT is a command-line tool for trimming multiple sequence alignments (MSAs) of DNA and protein sequences for phylogenetic inference."
+keywords:
+  - phylogenetics
+  - phylogenomics
+  - multiple sequence alignment
+  - alignment trimming
+preferred-citation:
+  type: article
+  title: "ClipKIT: A multiple sequence alignment trimming software for accurate phylogenomic inference"
+  authors:
+    - family-names: Steenwyk
+      given-names: Jacob L.
+    - family-names: Buida
+      given-names: Thomas J.
+      name-suffix: III
+    - family-names: Li
+      given-names: Yuanning
+    - family-names: Shen
+      given-names: Xing-Xing
+    - family-names: Rokas
+      given-names: Antonis
+  journal: PLOS Biology
+  year: 2020
+  doi: "10.1371/journal.pbio.3001007"

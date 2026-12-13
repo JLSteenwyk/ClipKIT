@@ -1,5 +1,31 @@
 {% extends "!layout.html" %}
 
+{% block htmltitle %}
+{% if pagename == master_doc %}
+<title>{{ home_title|e }}</title>
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+{{ super() }}
+<link rel="sitemap" type="application/xml" href="{{ pathto('sitemap.xml', 1) }}">
+{% if pagename == master_doc %}
+<meta name="description" content="{{ summary|e }}">
+<meta property="og:title" content="{{ home_title|e }}">
+<meta property="og:description" content="{{ summary|e }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ pageurl|e }}">
+<meta property="og:image" content="{{ site_url|e }}_static/img/logo.jpg">
+<link rel="describedby" type="application/ld+json" href="software.jsonld">
+<link rel="help" type="text/plain" href="llms.txt" title="Documentation index">
+<script type="application/ld+json">{{ software | tojson }}</script>
+{% elif pagename in page_summaries %}
+<meta name="description" content="{{ page_summaries[pagename]|e }}">
+{% endif %}
+{% endblock %}
+
 {% block mobile_nav %}
 <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
         aria-label="Toggle documentation navigation" aria-expanded="false"
