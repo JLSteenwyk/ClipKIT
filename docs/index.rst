@@ -53,6 +53,10 @@ If you use ClipKIT, cite Steenwyk et al. (2020), *ClipKIT: a multiple sequence
 alignment trimming software for accurate phylogenomic inference*, PLOS Biology,
 `doi:10.1371/journal.pbio.3001007 <https://doi.org/10.1371/journal.pbio.3001007>`_.
 
+The documentation covers ClipKIT |release|. Report the version you used.
+`Download citation metadata (CFF) <https://jlsteenwyk.com/ClipKIT/CITATION.cff>`__
+or :doc:`compare related tools and their papers <other_software/index>`.
+
 .. toctree::
    :caption: Get started
    :hidden:
@@ -73,4 +77,4 @@ alignment trimming software for accurate phylogenomic inference*, PLOS Biology,
 
    about/index
    Release notes <change_log/index>
-   other_software/index
+   Compare tools <other_software/index>

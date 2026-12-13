@@ -62,6 +62,8 @@ ClipKIT is a command-line tool for trimming multiple sequence alignments (MSAs) 
 
 Steenwyk et al. (2020). [ClipKIT: A multiple sequence alignment trimming software for accurate phylogenomic inference](https://doi.org/10.1371/journal.pbio.3001007). *PLOS Biology*.
 
+[Download citation](https://jlsteenwyk.com/ClipKIT/CITATION.cff) · [Compare related tools and papers](https://jlsteenwyk.com/ClipKIT/other_software/)
+
 Release automation details are documented in [RELEASE.md](RELEASE.md).
 
 <br />
