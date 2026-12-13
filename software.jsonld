@@ -1,0 +1,17 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "ClipKIT",
+  "version": "2.17.0",
+  "description": "ClipKIT is a command-line tool for trimming multiple sequence alignments (MSAs) of DNA and protein sequences for phylogenetic inference.",
+  "url": "https://jlsteenwyk.com/ClipKIT/index.html",
+  "codeRepository": "https://github.com/JLSteenwyk/ClipKIT",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "citation": "https://doi.org/10.1371/journal.pbio.3001007",
+  "sameAs": "https://pypi.org/project/clipkit/",
+  "subjectOf": {
+    "@type": "DigitalDocument",
+    "url": "https://jlsteenwyk.com/ClipKIT/llms.txt"
+  }
+}
