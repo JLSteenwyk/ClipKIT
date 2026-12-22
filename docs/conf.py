@@ -125,7 +125,6 @@ html_theme = "sphinx_rtd_theme"
 #
 html_theme_options = {
     "logo_only": True,
-    "analytics_id": "UA-104875636-1",
 }
 html_logo = "_static/img/ClipKIT_logo_top_only_v1.png"
 html_show_sourcelink = False
@@ -256,3 +255,12 @@ def write_discovery_files(app, exception):
 def setup(app):
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
+    # Only the hosted docs should load the shared GA4 configuration.
+    app.add_js_file(
+        None,
+        body="""if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}""",
+    )
