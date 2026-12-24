@@ -13,6 +13,7 @@ In brief, performance assessment and comparison of multiple trimming alignment s
 revealed that ClipKIT is a top-performing software.
 
 .. image:: ../_static/img/Performance_summary.jpg
+   :alt: Violin plots of desirability-based ranks for ClipKIT modes, no trimming, trimAl, BMGE, Noisy and Gblocks on empirical (left) and simulated (right) datasets.
 
 **ClipKIT is a top-performing software for trimming multiple sequence alignments.** 
 Across a total of 138,152 multiple sequence alignments (MSAs) from empirical (left) and
@@ -45,6 +46,7 @@ as smart-gap) has been introduced into ClipKIT and is now the default trimming a
 motivation of smart-gap stems from excessive trimming among highly divergent sequences.
 
 .. image:: ../_static/img/smart_gaps_trimming.png
+   :alt: Percent of an alignment remaining after trimming versus total tree length. Smart-gap trimming keeps more than 80% on average, while a fixed 90% gappy threshold keeps less and less as divergence grows.
 
 For example, in the figure above, we simulated 100 sequences for various trees with 100 tips. 
 Each tree had a different total tree length, a measure of total evolutionary divergence (x-axis).

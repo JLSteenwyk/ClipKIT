@@ -82,7 +82,7 @@ html_title = project + " documentation"
 html_context = {
     "page_summaries": {
         "other_software/index": "Compare ClipKIT with PhyKIT and BioKIT. Learn which project covers alignment trimming, which covers alignment statistics, and which paper to cite.",
-        "about/index": "Project history, developers, and research background for ClipKIT.",
+        "about/index": "Learn why ClipKIT keeps phylogenetically informative sites instead of only removing divergent ones, and meet its developers.",
         "advanced/index": "Compare ClipKIT alignment trimming modes and review the command-line reference for alignment formats, output files, and reports.",
         "performance_assessment/index": "Explore the published benchmarks for ClipKIT and the evidence behind its approach to multiple sequence alignment trimming.",
         "getting_started/index": "ClipKIT installation guide with supported Python versions, package sources, and a worked example.",
@@ -103,7 +103,7 @@ html_context["software"] = {
     "name": project,
     "version": release,
     "description": html_context["summary"],
-    "url": html_baseurl + "index.html",
+    "url": html_baseurl,
     "codeRepository": html_context["repository"],
     "programmingLanguage": "Python",
     "license": "https://opensource.org/licenses/MIT",
@@ -233,6 +233,18 @@ epub_exclude_files = ["search.html"]
 
 
 # -- Setup -------------------------------------------------
+def public_url(app, uri):
+    """Return the address other sites link to, which leaves out index.html."""
+    if uri == "index.html" or uri.endswith("/index.html"):
+        uri = uri.removesuffix("index.html")
+    return app.config.html_baseurl + uri
+
+
+def use_public_url(app, pagename, templatename, context, doctree):
+    if pagename in app.env.found_docs:
+        context["pageurl"] = public_url(app, app.builder.get_target_uri(pagename))
+
+
 def write_discovery_files(app, exception):
     if exception or app.builder.name != "html":
         return
@@ -246,13 +258,14 @@ def write_discovery_files(app, exception):
     for doc in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(doc)
         entry = ElementTree.SubElement(urls, "url")
-        ElementTree.SubElement(entry, "loc").text = app.config.html_baseurl + uri
+        ElementTree.SubElement(entry, "loc").text = public_url(app, uri)
     ElementTree.ElementTree(urls).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
 
 
 def setup(app):
+    app.connect("html-page-context", use_public_url)
     app.connect("build-finished", write_discovery_files)
     app.add_css_file("custom.css")
     # Only the hosted docs should load the shared GA4 configuration.
