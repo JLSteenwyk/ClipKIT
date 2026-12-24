@@ -17,7 +17,7 @@
 
   
     <link rel="shortcut icon" href="../_static/flavicon.png"/>
-    <link rel="canonical" href="https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/index.html" />
+    <link rel="canonical" href="https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=e9c9fbf8"></script>
@@ -47,14 +47,14 @@
 <meta property="og:title" content="FAQ — ClipKIT">
 <meta property="og:site_name" content="ClipKIT">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/index.html">
+<meta property="og:url" content="https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/">
 <meta property="og:image" content="https://jlsteenwyk.com/ClipKIT/_static/img/logo.jpg">
 <meta property="og:image:alt" content="ClipKIT logo">
 <meta name="twitter:card" content="summary">
 <link rel="help" type="text/plain" href="../llms.txt" title="Documentation index">
 
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/ClipKIT/#software", "@type": "SoftwareSourceCode", "name": "ClipKIT"}, "description": "Answers to frequently asked questions about ClipKIT, including installation and supported inputs.", "headline": "FAQ", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "ClipKIT documentation", "url": "https://jlsteenwyk.com/ClipKIT/"}, "url": "https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/index.html"}
+{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/ClipKIT/#software", "@type": "SoftwareSourceCode", "name": "ClipKIT"}, "description": "Answers to frequently asked questions about ClipKIT, including installation and supported inputs.", "headline": "FAQ", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "ClipKIT documentation", "url": "https://jlsteenwyk.com/ClipKIT/"}, "url": "https://jlsteenwyk.com/ClipKIT/frequently_asked_questions/"}
 </script>
 
 
@@ -89,7 +89,16 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Trimming modes and options</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../performance_assessment/index.html">Performance assessment</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently asked questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#does-clipkit-trim-amino-acids-nucleotides-or-codons">Does ClipKIT trim amino acids, nucleotides, or codons?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-trimming-mode-should-i-use-before-selection-analyses-e-g-hyphy-or-paml">Which trimming mode should I use before selection analyses (e.g., HyPhy or PAML)?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#is-there-a-website-application-of-clipkit">Is there a website application of ClipKIT?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#if-tree-inference-with-no-trim-works-well-why-even-trim">If tree inference with no trim works well, why even trim?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-characters-are-considered-gaps">What characters are considered gaps?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-are-ambiguous-bases-or-amino-acids-handled">How are ambiguous bases or amino acids handled?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-do-i-troubleshoot-installation">How do I troubleshoot installation?</a></li>
+</ul>
+</li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
@@ -162,15 +171,15 @@
              
   <section id="faq">
 <span id="id1"></span><h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<p><strong>Does ClipKIT trim amino acids, nucleotides, or codons?</strong></p>
+<section id="does-clipkit-trim-amino-acids-nucleotides-or-codons">
+<h2>Does ClipKIT trim amino acids, nucleotides, or codons?<a class="headerlink" href="#does-clipkit-trim-amino-acids-nucleotides-or-codons" title="Link to this heading"></a></h2>
 <p>ClipKIT trims amino acid and nucleotide alignments. For codon-aligned nucleotide
 MSAs, <code class="docutils literal notranslate"><span class="pre">--codon</span></code> keeps trimming decisions in whole codons. The optional
 <code class="docutils literal notranslate"><span class="pre">--remove_stop_codons</span></code> mode can first mask terminal, internal, or all in-frame
 stop codons as gaps.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Which trimming mode should I use before selection analyses (e.g., HyPhy or PAML)?</strong></p>
+</section>
+<section id="which-trimming-mode-should-i-use-before-selection-analyses-e-g-hyphy-or-paml">
+<h2>Which trimming mode should I use before selection analyses (e.g., HyPhy or PAML)?<a class="headerlink" href="#which-trimming-mode-should-i-use-before-selection-analyses-e-g-hyphy-or-paml" title="Link to this heading"></a></h2>
 <p>For codon-aligned nucleotide MSAs used to estimate dN/dS or test for selection,
 we recommend a gap-based mode with codon-aware trimming, such as
 <code class="docutils literal notranslate"><span class="pre">clipkit</span> <span class="pre">coding.fa</span> <span class="pre">--codon</span> <span class="pre">--sequence_type</span> <span class="pre">nt</span> <span class="pre">--remove_stop_codons</span> <span class="pre">all</span></code> (the
@@ -181,30 +190,26 @@ substitutions, often on terminal branches, and are informative for selection
 inference. In codon mode, <code class="docutils literal notranslate"><span class="pre">kpic</span></code> modes also remove every codon that contains a
 singleton site, including its constant and parsimony-informative positions. See
 <a class="reference external" href="../advanced/index.html#codon">Codon</a> for details.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>Is there a website application of ClipKIT?</strong></p>
+</section>
+<section id="is-there-a-website-application-of-clipkit">
+<h2>Is there a website application of ClipKIT?<a class="headerlink" href="#is-there-a-website-application-of-clipkit" title="Link to this heading"></a></h2>
 <p>Yes. Use the <a class="reference external" href="https://clipkit.genomelybio.com/">hosted ClipKIT interface</a>
 to trim an alignment from your browser.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>If tree inference with no trim works well, why even trim?</strong></p>
+</section>
+<section id="if-tree-inference-with-no-trim-works-well-why-even-trim">
+<h2>If tree inference with no trim works well, why even trim?<a class="headerlink" href="#if-tree-inference-with-no-trim-works-well-why-even-trim" title="Link to this heading"></a></h2>
 <p>Tree inference with trimmed multiple sequence alignments is computationally efficient.
 In other words, shorter alignments require less computational time and memory during tree
 search. We found that ClipKIT reduced computation time by an average of 20%. As datasets
 continuously become bigger, an alignment trimming algorithm that can reduce computational
 time will be of great value.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>What characters are considered gaps?</strong></p>
+</section>
+<section id="what-characters-are-considered-gaps">
+<h2>What characters are considered gaps?<a class="headerlink" href="#what-characters-are-considered-gaps" title="Link to this heading"></a></h2>
 <p>For amino acids ?, *, -, X; for nucleotides, the same characters and N.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>How are ambiguous bases or amino acids handled?</strong></p>
+</section>
+<section id="how-are-ambiguous-bases-or-amino-acids-handled">
+<h2>How are ambiguous bases or amino acids handled?<a class="headerlink" href="#how-are-ambiguous-bases-or-amino-acids-handled" title="Link to this heading"></a></h2>
 <p>By default, recognized IUPAC ambiguity symbols are treated as missing evidence:
 they are excluded from entropy/composition and KPI/KPIC state counts and are
 included in the effective unavailable fraction used by gap-based modes. Use
@@ -213,13 +218,13 @@ states for entropy/composition calculations, or <code class="docutils literal no
 ambiguity interpretation. Configured gap characters take precedence, and
 ClipKIT does not rewrite the input symbols. See <a class="reference external" href="../advanced/index.html#ambiguity-handling">Ambiguity handling</a> for the
 complete mappings and mode-specific details.</p>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<p><strong>How do I troubleshoot installation?</strong></p>
+</section>
+<section id="how-do-i-troubleshoot-installation">
+<h2>How do I troubleshoot installation?<a class="headerlink" href="#how-do-i-troubleshoot-installation" title="Link to this heading"></a></h2>
 <p>Follow the virtual environment steps in <a class="reference internal" href="../getting_started/index.html"><span class="doc">the installation guide</span></a>.
 If you are still running into issues after installing in a virtual environment, please contact the
 main software developer via <a class="reference external" href="https://jlsteenwyk.com/contact.html">email</a> or <a class="reference external" href="https://twitter.com/jlsteenwyk">twitter</a>.</p>
+</section>
 </section>
 
 
