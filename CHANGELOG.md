@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Alignments are now read and written as UTF-8 on every platform. On Windows, files with non-ASCII sequence names could fail with "Format type could not be read."
+
 ## 2.17.0
 
 - The `clipkit` command now exits with status 1 when it cannot read the input ("Format type could not be read.", or a missing input or auxiliary file), including with `--validate_only` and `--dry_run`. It used to exit 0. With `-l`, no empty `.log` file is left behind.

@@ -8,6 +8,10 @@ Major changes to ClipKIT are summarized here.
 
 **Unreleased**
 
+- Alignments are now read and written as UTF-8 on every platform. On Windows,
+  files with non-ASCII sequence names could fail with "Format type could not
+  be read."
+
 **2.17.0**
 
 - The ``clipkit`` command now exits with status 1 when it cannot read the

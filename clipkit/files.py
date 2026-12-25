@@ -98,7 +98,7 @@ def _read_alignment(path, file_format):
                     return MultipleSeqAlignment(_iter_plain_fasta_records(handle))
             except ValueError:
                 pass
-    with open(path) as handle:
+    with open(path, encoding="utf-8") as handle:
         if file_format == FileFormat.fasta:
             if not handle.seekable():
                 # A pipe cannot seek back to the first record, so read it into memory.
