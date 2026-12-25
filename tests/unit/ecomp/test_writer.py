@@ -1,5 +1,6 @@
 import struct
 
+import pytest
 from Bio import AlignIO
 
 from clipkit.ecomp import read_ecomp, write_ecomp
@@ -45,3 +46,21 @@ def test_write_ecomp_falls_back_to_supported_header_for_bad_version(tmp_path):
     header = struct.unpack(HEADER_STRUCT, output_path.read_bytes()[:header_size])
     assert header[0] == HEADER_MAGIC
     assert header[1:4] == INLINE_METADATA_VERSION
+
+
+@pytest.mark.parametrize("version", [2, 0.2, None, {"major": 0}])
+def test_write_ecomp_falls_back_to_supported_header_for_non_string_version(
+    tmp_path, version
+):
+    alignment = AlignIO.read("tests/unit/examples/simple.fa", "fasta")
+    output_path = tmp_path / "non-string-version.ecomp"
+
+    write_ecomp(alignment, output_path, {"format_version": version})
+
+    header_size = struct.calcsize(HEADER_STRUCT)
+    header = struct.unpack(HEADER_STRUCT, output_path.read_bytes()[:header_size])
+    assert header[0] == HEADER_MAGIC
+    assert header[1:4] == INLINE_METADATA_VERSION
+    assert [str(record.seq) for record in read_ecomp(output_path)[0]] == [
+        str(record.seq) for record in alignment
+    ]
