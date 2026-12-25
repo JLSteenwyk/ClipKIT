@@ -164,6 +164,11 @@
 <span id="id1"></span><h1>Change log<a class="headerlink" href="#change-log" title="Link to this heading"></a></h1>
 <p>Major changes to ClipKIT are summarized here.</p>
 <p><strong>Unreleased</strong></p>
+<ul class="simple">
+<li><p>Alignments are now read and written as UTF-8 on every platform. On Windows,
+files with non-ASCII sequence names could fail with “Format type could not
+be read.”</p></li>
+</ul>
 <p><strong>2.17.0</strong></p>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">clipkit</span></code> command now exits with status 1 when it cannot read the
