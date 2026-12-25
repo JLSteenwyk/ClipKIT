@@ -49,7 +49,9 @@ def test_write_ecomp_falls_back_to_supported_header_for_bad_version(tmp_path):
 
 
 @pytest.mark.parametrize("version", [2, 0.2, None, {"major": 0}])
-def test_write_ecomp_falls_back_to_supported_header_for_non_string_version(tmp_path, version):
+def test_write_ecomp_falls_back_to_supported_header_for_non_string_version(
+    tmp_path, version
+):
     alignment = AlignIO.read("tests/unit/examples/simple.fa", "fasta")
     output_path = tmp_path / "non-string-version.ecomp"
 
