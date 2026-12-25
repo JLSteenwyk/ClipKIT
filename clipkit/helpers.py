@@ -102,7 +102,7 @@ def _write_msa_selection(msa, path, file_format, base_metadata, *, complement=Fa
         rows = msa._selected_fasta_rows(positions)
         if rows is not None:
             wrapped = _fasta_wrap_buffer(len(positions))
-            with open(path, "w") as handle:
+            with open(path, "w", encoding="utf-8") as handle:
                 for title, residues in rows:
                     if (
                         "\n" in title
@@ -125,11 +125,12 @@ def _write_alignment(alignment, path, file_format, base_metadata):
     elif file_format == FileFormat.fasta and alignment.get_alignment_length() >= 4096:
         _write_wrapped_fasta(alignment, path)
     else:
-        SeqIO.write(alignment, path, file_format.biopython_name)
+        with open(path, "w", encoding="utf-8") as handle:
+            SeqIO.write(alignment, handle, file_format.biopython_name)
 
 
 def _write_wrapped_fasta(alignment, path):
-    with open(path, "w") as handle:
+    with open(path, "w", encoding="utf-8") as handle:
         for record in alignment:
             if (
                 record.description
